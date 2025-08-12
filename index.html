@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Would you...</title>
+    <!-- Tailwind CSS CDN for easy styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'mc-red': '#E41F28',
+              'mc-yellow': '#FFC72C',
+              'bk-orange': '#FF7A00', // The color for the Burger King highlight
+            },
+            fontFamily: {
+              inter: ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+      
+      body {
+          font-family: 'Inter', sans-serif;
+      }
+
+      /* Animation for the Burger King highlight effect */
+      @keyframes highlight {
+          0% { box-shadow: 0 0 0px rgba(255, 122, 0, 0.4); transform: scale(1); }
+          50% { box-shadow: 0 0 15px rgba(255, 122, 0, 0.8); transform: scale(1.05); }
+          100% { box-shadow: 0 0 0px rgba(255, 122, 0, 0.4); transform: scale(1); }
+      }
+
+      /* Animation for the example box */
+      @keyframes pulse-shadow {
+          0% { box-shadow: 0 0 0 rgba(255, 122, 0, 0.7); }
+          70% { box-shadow: 0 0 10px 10px rgba(255, 122, 0, 0); }
+          100% { box-shadow: 0 0 0 rgba(255, 122, 0, 0); }
+      }
+
+      .animated-box {
+          animation: pulse-shadow 2s infinite;
+      }
+
+      /* Style for the cards, with a smooth transition */
+      .card {
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      
+      /* Hover effect */
+      .card:hover {
+          z-index: 10;
+          animation: highlight 1s infinite;
+      }
+
+      .quiz-card {
+        transition: transform 0.2s ease, background-color 0.2s ease;
+      }
+
+      .quiz-card:hover {
+        transform: translateY(-3px);
+      }
+    </style>
+</head>
+<body class="bg-black text-white p-4 md:p-8">
+
+    <!-- Netflix-style Header with responsive 'Would you...' text -->
+    <header class="flex items-center justify-between mb-8 md:mb-12">
+        <div class="flex items-center">
+            <p class="text-mc-yellow text-4xl md:text-6xl font-black tracking-widest leading-none">Would you...</p>
+        </div>
+        <!-- Simulating a profile icon -->
+        <div class="h-10 w-10 md:h-12 md:w-12 bg-gray-500 rounded-full cursor-pointer"></div>
+    </header>
+
+    <!-- Main Content Area with responsive grid -->
+    <main class="container mx-auto">
+        
+        <!-- The importance of 'Would you...' (moved to the top) -->
+        <div class="p-6 rounded-lg bg-gray-900 mb-8">
+            <h3 class="text-mc-yellow text-2xl md:text-3xl font-black mb-4">The Importance of 'Would you...'</h3>
+            <p class="text-lg mb-4">
+                As a Portuguese speaker, it's easy to fall into the trap of translating phrases literally. But in English, small word choices like using **"would you"** can make all the difference in the tone of your conversation. It's the key to being more polite, formal, and respectful.
+            </p>
+
+            <h4 class="text-mc-yellow text-xl font-bold mt-8 mb-2">Requests and Help: English Etiquette</h4>
+            <p class="text-lg mb-2">
+                In Brazil, it's very common and acceptable to say **"Você pode me ajudar?"** directly. In English, that same translation using "Can you..." can sound less polite because it focuses on the person's **ability**, not on the request itself. This is where "Would you..." and "Could you..." come in to soften the request.
+            </p>
+
+            <!-- Animated box added here -->
+            <div class="animated-box p-4 rounded-lg text-center my-4 border-2 border-bk-orange">
+                <p class="text-bk-orange text-2xl md:text-3xl font-black">Would you <span class="text-white">(verb)</span> ...?</p>
+            </div>
+            
+            <ul class="list-disc list-inside ml-4 text-lg">
+                <li><strong class="text-mc-yellow">"Would you help me with this task?"</strong><br>
+                    This is a great option for Portuguese speakers. It's direct, but "would" makes it polite. It's the closest version to the Brazilian "Você pode me ajudar?".</li>
+                <li><strong class="text-mc-yellow">"Would you mind helping me with this task?"</strong><br>
+                    This is the kindest and most respectful form. In Portuguese, we use "você pode..." more directly. The literal translation of "pode" to "can" can sound rude, so using "mind" in English is the most courteous way to ask for a favor, showing that you care about the other person's willingness.</li>
+                <li><strong class="text-mc-yellow">"Could you please close the door?"</strong><br>
+                    This is the 'jack-of-all-trades' of politeness, the most common and safest form for most requests. Although the direct translation is "Você poderia, por favor...", it's more common to hear "Você pode fechar a porta?" in daily Brazilian life, which reinforces the difference in tone between the languages.</li>
+                <li><strong class="text-gray-400">"Can you close the door?"</strong><br>
+                    This is equivalent to "Você pode fechar a porta?". It's direct and informal, ideal only for friends. **Avoid this option in professional settings or with strangers.**</li>
+            </ul>
+
+            <h4 class="text-mc-yellow text-xl font-bold mt-8 mb-2">For Suggestions (Offering something)</h4>
+            <p class="text-lg mb-2">
+                "Would you like..." is the standard form for making an invitation or offering something.
+            </p>
+            <ul class="list-disc list-inside ml-4 text-lg">
+                <li><strong class="text-mc-yellow">"Would you like to have some coffee?"</strong> or <strong class="text-mc-yellow">"Would you have some coffee?"</strong> or <strong class="text-mc-yellow">"Would you like some coffee?"</strong><br>
+                    This is the polite and formal way to offer something, ideal for almost all situations.</li>
+                <li><strong class="text-gray-400">"Do you want some coffee?"</strong> or <strong class="text-gray-400">"Would you fancy some coke?"</strong> or <strong class="text-gray-400">"Fancy some coke?"</strong> or <strong class="text-gray-400">"Some coke?"</strong><br>
+                    More informal and direct. Use with close friends, as in other contexts it can sound a bit abrupt. <br>
+                    *Note:* the expression **"fancy"** in this context means "to want" or "to feel like having something".</li>
+            </ul>
+
+            <p class="text-lg mt-8">
+                In short, by using **"would you"**, you're showing that you care about the person you're speaking with, respecting their will and personal space. It's a small detail that makes all the difference in English fluency and etiquette.
+            </p>
+        </div>
+
+        <h2 class="text-white text-2xl md:text-3xl font-bold mb-6">30 Situations with Translations</h2>
+        <div id="questions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 mb-12">
+            <!-- Cards will be dynamically inserted here by JavaScript -->
+        </div>
+
+        <!-- Practice Section -->
+        <div class="p-6 rounded-lg bg-gray-900 mb-8">
+            <h2 class="text-mc-yellow text-2xl md:text-3xl font-black mb-4">Practice your translation!</h2>
+            <p class="text-gray-300 mb-6">
+                Try to translate the Portuguese phrases to English. Type your answer and click "Check" to see if you got it right!
+            </p>
+            <div id="practice-questions">
+                <!-- Practice questions will be dynamically inserted here -->
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Array of objects with situations, translations, and explanations
+        const situationsData = [
+            {
+                english: "Would you like to have some coffee?",
+                portuguese: "Aceita um café? / Quer um café?",
+                explanation: "The most polite and common way to offer a drink, showing hospitality."
+            },
+            {
+                english: "Would you mind helping me with this task?",
+                portuguese: "Você se importaria de me ajudar? / Poderia me ajudar com essa tarefa? / Pode me ajudar com essa tarefa?",
+                explanation: "A very gentle request for help, focused on not bothering the other person."
+            },
+            {
+                english: "Would you prefer the window seat or the aisle seat?",
+                portuguese: "Você prefere a janela ou o corredor?",
+                explanation: "Used to politely give a choice of options, such as on a plane or in a restaurant."
+            },
+            {
+                english: "Would you like to join us for dinner tonight?",
+                portuguese: "Gostaria de jantar com a gente hoje à noite?",
+                explanation: "The perfect invitation for a social event, be it dinner or a date."
+            },
+            {
+                english: "Would you be able to pick me up from the station?",
+                portuguese: "Você conseguiria me pegar na estação?",
+                explanation: "A kind way to ask if someone is available for a favor, like a ride."
+            },
+            {
+                english: "Would you mind if I open the window?",
+                portuguese: "Você se importaria se eu abrisse a janela?",
+                explanation: "The most polite way to ask for permission, showing respect for the person's space."
+            },
+            {
+                english: "Would you like to see the new movie with me?",
+                portuguese: "Você quer ver o filme novo comigo?",
+                explanation: "A friendly and casual invitation to go to the movies or watch something together."
+            },
+            {
+                english: "Would you rather work from home or at the office?",
+                portuguese: "Você prefere trabalhar de casa ou no escritório?",
+                explanation: "Great for starting a discussion about personal preferences, like for work or home."
+            },
+            {
+                english: "Would you be available for a meeting tomorrow at 2 PM?",
+                portuguese: "Você vai estar disponível para uma reunião amanhã às 14h? / Você estaria disponível para uma reunião amanhã às 14h?",
+                explanation: "Essential in professional contexts to check someone's availability for a meeting."
+            },
+            {
+                english: "Would you like to try the new restaurant?",
+                portuguese: "Quer experimentar o novo restaurante? / Gostaria de experimentar o novo restaurante?",
+                explanation: "A suggestion to go out and try something new, like a restaurant."
+            },
+            {
+                english: "Would you mind sending me the report by Friday?",
+                portuguese: "Você se importaria de me enviar o relatório até sexta?",
+                explanation: "A polite way to request a deadline, focusing on collaboration for a work delivery."
+            },
+            {
+                english: "Would you prefer to pay with cash or card?",
+                portuguese: "Você prefere pagar com dinheiro ou cartão?",
+                explanation: "Used in stores and restaurants to ask for a customer's payment preference."
+            },
+            {
+                english: "Would you like me to get you something to drink?",
+                portuguese: "Gostaria que eu pegasse algo para você beber?",
+                explanation: "An offer of service or kindness, showing that you are willing to help."
+            },
+            {
+                english: "Would you be able to explain this concept to me?",
+                portuguese: "Você conseguiria me explicar esse conceito?",
+                explanation: "A request for clarity and explanation about a topic you don't master."
+            },
+            {
+                english: "Would you mind turning down the music a little?",
+                portuguese: "Você se importaria de abaixar o volume da música?",
+                explanation: "A way to ask for the volume to be adjusted without sounding rude."
+            },
+            {
+                english: "Would you like to go for a walk in the park?",
+                portuguese: "Você quer dar uma volta no parque?",
+                explanation: "An invitation for a relaxing activity, ideal for friends or a romantic date."
+            },
+            {
+                english: "Would you rather have a big party or a small gathering?",
+                portuguese: "Você prefere uma festa grande ou uma reunião pequena?",
+                explanation: "Great for exploring preferences for social events, like birthday parties."
+            },
+            {
+                english: "Would you mind if I borrow your pen for a moment?",
+                portuguese: "Você se importaria se eu pegasse sua caneta emprestada por um momento?",
+                explanation: "The most polite and simple request to borrow something quick and without obligation."
+            },
+            {
+                english: "Would you like to see a different option?",
+                portuguese: "Gostaria de ver uma opção diferente?",
+                explanation: "Used to offer alternatives in a choice situation, such as shopping or projects."
+            },
+            {
+                english: "Would you be able to show me how to use this software?",
+                portuguese: "Você conseguiria me mostrar como usar este software?",
+                explanation: "A polite request to learn something, like how to use a computer program."
+            },
+            {
+                english: "Would you prefer to meet at my office or your office?",
+                portuguese: "Você prefere nos encontrarmos no meu escritório ou no seu?",
+                explanation: "Asking about the location preference for a meeting or business appointment."
+            },
+            {
+                english: "Would you mind closing the door on your way out?",
+                portuguese: "Você se importaria de fechar a porta ao sair?",
+                explanation: "A polite request for the person to close the door when they leave, without being rude."
+            },
+            {
+                english: "Would you like to learn more about this topic?",
+                portuguese: "Gostaria de aprender mais sobre este tópico?",
+                explanation: "A question to find out if the person is interested in learning more about a subject."
+            },
+            {
+                english: "Would you be able to finish this by the end of the day?",
+                portuguese: "Você conseguiria terminar isso até o final do dia?",
+                explanation: "Checking the possibility of someone completing a task within a deadline."
+            },
+            {
+                english: "Would you rather watch a comedy or a thriller?",
+                portuguese: "Você prefere assistir uma comédia ou um filme de suspense?",
+                explanation: "A way to ask for a preference for a leisure activity, like watching a movie."
+            },
+            {
+                english: "Would you mind if I join you?",
+                portuguese: "Você se importaria se eu me juntasse a vocês?",
+                explanation: "A polite invitation to join a group, such as at a lunch table."
+            },
+            {
+                english: "Would you like to have dessert?",
+                portuguese: "Gostaria de comer uma sobremesa?",
+                explanation: "Offering a dessert politely after a meal."
+            },
+            {
+                english: "Would you be able to recommend a good book?",
+                portuguese: "Você poderia me recomendar um bom livro?",
+                explanation: "A polite request for a recommendation, such as a good book, movie, or restaurant."
+            },
+            {
+                english: "Would you prefer to read a physical book or an e-book?",
+                portuguese: "Você prefere ler um livro físico ou um e-book?",
+                explanation: "Exploring someone's reading preference, a great way to start a conversation."
+            },
+            {
+                english: "Would you mind giving me a moment to think?",
+                portuguese: "Você se importaria de me dar um momento para pensar? / Você pode me dar um momento para pensar?",
+                explanation: "A gentle way to ask for a moment to think or make a decision."
+            }
+        ];
+
+        const grid = document.getElementById('questions-grid');
+        const practiceContainer = document.getElementById('practice-questions');
+        const practiceData = [
+            { portuguese: "Você prefere trabalhar de casa ou no escritório?", english: "Would you rather work from home or at the office?" },
+            { portuguese: "Gostaria que eu pegasse algo para você beber?", english: "Would you like me to get you something to drink?" },
+            { portuguese: "Você conseguiria me explicar esse conceito?", english: "Would you be able to explain this concept to me?" },
+            { portuguese: "Você se importaria de abaixar o volume da música?", english: "Would you mind turning down the music a little?" },
+            { portuguese: "Você quer dar uma volta no parque?", english: "Would you like to go for a walk in the park?" },
+            { portuguese: "Você prefere uma festa grande ou uma reunião pequena?", english: "Would you rather have a big party or a small gathering?" },
+            { portuguese: "Gostaria de ver uma opção diferente?", english: "Would you like to see a different option?" },
+            { portuguese: "Você se importaria se eu me juntasse a vocês?", english: "Would you mind if I join you?" },
+            { portuguese: "Você se importaria de fechar a porta ao sair?", english: "Would you mind closing the door on your way out?" },
+            { portuguese: "Você prefere ler um livro físico ou um e-book?", english: "Would you prefer to read a physical book or an e-book?" }
+        ];
+
+        // Creates the cards dynamically with explanations and translations
+        situationsData.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card bg-mc-red rounded-lg p-6 flex flex-col justify-between cursor-pointer';
+
+            const englishText = document.createElement('p');
+            englishText.className = 'text-white text-lg font-bold mb-1';
+            englishText.textContent = item.english;
+
+            const portugueseText = document.createElement('p');
+            portugueseText.className = 'text-mc-yellow text-base font-semibold italic mb-2';
+            portugueseText.textContent = `(${item.portuguese})`;
+
+            const explanationText = document.createElement('p');
+            explanationText.className = 'text-gray-200 text-sm';
+            explanationText.textContent = item.explanation;
+            
+            card.appendChild(englishText);
+            card.appendChild(portugueseText);
+            card.appendChild(explanationText);
+            grid.appendChild(card);
+        });
+
+        // Creates the new practice questions
+        practiceData.forEach((item, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'bg-gray-800 rounded-lg p-4 mb-4';
+
+            const questionText = document.createElement('p');
+            questionText.className = 'text-gray-300 font-medium mb-2';
+            questionText.textContent = `${index + 1}. ${item.portuguese}`;
+
+            const inputContainer = document.createElement('div');
+            inputContainer.className = 'flex flex-col md:flex-row gap-2';
+
+            const answerInput = document.createElement('input');
+            answerInput.type = 'text';
+            answerInput.className = 'flex-grow p-2 rounded-lg bg-gray-900 text-white border border-gray-700 focus:outline-none focus:border-bk-orange';
+            answerInput.placeholder = 'Type your English translation here...';
+
+            const checkButton = document.createElement('button');
+            checkButton.className = 'bg-mc-red text-white py-2 px-4 rounded-lg font-bold hover:bg-red-700 transition-colors';
+            checkButton.textContent = 'Check';
+
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.className = 'mt-2 text-sm font-semibold';
+
+            checkButton.onclick = () => checkAnswer(answerInput.value, item.english, feedbackDiv);
+
+            inputContainer.appendChild(answerInput);
+            inputContainer.appendChild(checkButton);
+
+            questionDiv.appendChild(questionText);
+            questionDiv.appendChild(inputContainer);
+            questionDiv.appendChild(feedbackDiv);
+
+            practiceContainer.appendChild(questionDiv);
+        });
+
+        function checkAnswer(userAnswer, correctAnswer, feedbackElement) {
+            // Normalize and clean the answers for comparison
+            const normalizedUserAnswer = userAnswer.toLowerCase().trim().replace(/['".,?!]/g, "");
+            const normalizedCorrectAnswer = correctAnswer.toLowerCase().trim().replace(/['".,?!]/g, "");
+
+            if (normalizedUserAnswer === normalizedCorrectAnswer) {
+                feedbackElement.innerHTML = `<span class="text-green-400">✅ Correct!</span>`;
+            } else {
+                feedbackElement.innerHTML = `<span class="text-red-400">❌ Incorrect. The correct answer is: </span> <span class="text-white font-normal">'${correctAnswer}'</span>`;
+            }
+        }
+
+        // Initialize the page on window load
+        window.onload = function() {
+            // The practice questions are generated directly, no need for an initial function call here.
+        }
+
+    </script>
+</body>
+</html>
